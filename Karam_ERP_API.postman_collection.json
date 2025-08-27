@@ -1,0 +1,927 @@
+{
+	"info": {
+		"_postman_id": "a4b7c8d9-1234-5678-9abc-def123456789",
+		"name": "🏢 Karam ERP API Collection",
+		"description": "# مجموعة API لنظام كرم لإدارة الموارد\n\n## 📋 نظرة عامة\nهذه المجموعة تحتوي على جميع endpoints لنظام كرم ERP مع أمثلة شاملة ومتغيرات لسهولة الاختبار.\n\n## 🔑 إعداد المتغيرات\nقبل البدء، تأكد من تعيين المتغيرات التالية:\n- `baseUrl`: عنوان الخادم (مثال: https://api.karam.com)\n- `token`: رمز JWT للمصادقة\n- `userId`: معرف المستخدم\n- `companyId`: معرف الشركة\n\n## 🚀 البدء السريع\n1. شغل endpoint تسجيل الدخول أولاً\n2. سيتم حفظ الـ token تلقائياً\n3. استخدم باقي endpoints بحرية\n\n## 📞 الدعم الفني\n- البريد الإلكتروني: api-support@karam.com\n- الموقع: https://developers.karam.com",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "12345678"
+	},
+	"item": [
+		{
+			"name": "🔐 Authentication / المصادقة",
+			"item": [
+				{
+					"name": "تسجيل الدخول / Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// حفظ الـ token تلقائياً",
+									"if (pm.response.code === 200) {",
+									"    const responseJson = pm.response.json();",
+									"    if (responseJson.token) {",
+									"        pm.collectionVariables.set('token', responseJson.token);",
+									"        pm.collectionVariables.set('userId', responseJson.user.id);",
+									"        console.log('✅ تم حفظ الـ token بنجاح');",
+									"    }",
+									"} else {",
+									"    console.log('❌ فشل في تسجيل الدخول');",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userNameOrEmail\": \"admin\",\n  \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users/authenticate",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "authenticate"]
+						},
+						"description": "تسجيل الدخول للحصول على رمز JWT"
+					},
+					"response": [
+						{
+							"name": "نجح تسجيل الدخول",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"userNameOrEmail\": \"admin\",\n  \"password\": \"admin123\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/users/authenticate",
+									"host": ["{{baseUrl}}"],
+									"path": ["api", "users", "authenticate"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzZmE4NWY2NC01NzE3LTQ1NjItYjNmYy0yYzk2M2Y2NmFmYTYiLCJ1bmlxdWVfbmFtZSI6ImFkbWluIiwicm9sZSI6IkFkbWluIiwiZXhwIjoxNzA1MzU2MDAwfQ.signature\",\n  \"user\": {\n    \"id\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n    \"userName\": \"admin\",\n    \"email\": \"admin@karam.com\",\n    \"firstName\": \"مدير\",\n    \"lastName\": \"النظام\",\n    \"roles\": [\"Admin\"]\n  }\n}"
+						}
+					]
+				}
+			],
+			"description": "عمليات المصادقة وتسجيل الدخول"
+		},
+		{
+			"name": "👥 Users Management / إدارة المستخدمين",
+			"item": [
+				{
+					"name": "جلب جميع المستخدمين / Get All Users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/users?page=1&pageSize=10&search=",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users"],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "10"
+								},
+								{
+									"key": "search",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "جلب مستخدم بالمعرف / Get User by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/users/{{userId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "{{userId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "إنشاء مستخدم جديد / Create User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userName\": \"john.doe\",\n  \"email\": \"john.doe@company.com\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"password\": \"SecurePassword123!\",\n  \"roleIds\": [\n    \"{{roleId}}\"\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "تحديث مستخدم / Update User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"{{userId}}\",\n  \"userName\": \"john.doe.updated\",\n  \"email\": \"john.doe.updated@company.com\",\n  \"firstName\": \"John Updated\",\n  \"lastName\": \"Doe\",\n  \"companyId\": \"{{companyId}}\",\n  \"isActive\": true,\n  \"language\": \"en\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users/{{userId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "{{userId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "تعيين أدوار للمستخدم / Assign Roles",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": \"{{userId}}\",\n  \"roleIds\": [\n    \"{{roleId}}\",\n    \"{{roleId2}}\"\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users/assign-roles",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "assign-roles"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "إزالة أدوار من المستخدم / Remove Roles",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  \"{{roleId}}\",\n  \"{{roleId2}}\"\n]"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/users/{{userId}}/remove-roles",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "users", "{{userId}}", "remove-roles"]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "إدارة المستخدمين - إنشاء، تعديل، حذف، جلب البيانات"
+		},
+		{
+			"name": "🏢 Companies Management / إدارة الشركات",
+			"item": [
+				{
+					"name": "جلب جميع الشركات / Get All Companies",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// حفظ معرف أول شركة",
+									"if (pm.response.code === 200) {",
+									"    const responseJson = pm.response.json();",
+									"    if (responseJson.data && responseJson.data.length > 0) {",
+									"        pm.collectionVariables.set('companyId', responseJson.data[0].id);",
+									"        console.log('✅ تم حفظ معرف الشركة');",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/companies?page=1&pageSize=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "companies"],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "جلب شركة بالمعرف / Get Company by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/companies/{{companyId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "companies", "{{companyId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "إنشاء شركة جديدة / Create Company",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"شركة التكنولوجيا المتقدمة\",\n  \"companyCode\": \"TECH001\",\n  \"description\": \"شركة متخصصة في تطوير الحلول التقنية\",\n  \"telephone\": \"+966501234567\",\n  \"companyEmail\": \"info@techcompany.com\",\n  \"websiteUrl\": \"https://www.techcompany.com\",\n  \"addressAr\": \"الرياض، حي الملك فهد، شارع الملك عبدالعزيز\",\n  \"addressEn\": \"Riyadh, King Fahd District, King Abdulaziz Street\",\n  \"city\": \"الرياض\",\n  \"country\": \"السعودية\",\n  \"postalCode\": \"12345\",\n  \"crNumber\": \"1234567890\",\n  \"taxNumber\": \"TAX123456789\",\n  \"industryType\": \"تكنولوجيا المعلومات\",\n  \"isActive\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/companies",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "companies"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "التحقق من توفر اسم الشركة / Check Name Availability",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/companies/check-name?name=شركة التكنولوجيا",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "companies", "check-name"],
+							"query": [
+								{
+									"key": "name",
+									"value": "شركة التكنولوجيا"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "إدارة الشركات - إنشاء، تعديل، حذف، جلب البيانات"
+		},
+		{
+			"name": "🔐 Roles & Permissions / الأدوار والصلاحيات",
+			"item": [
+				{
+					"name": "جلب جميع الأدوار / Get All Roles",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/roles?page=1&pageSize=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "roles"],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "إنشاء دور جديد / Create Role",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"ProjectManager\",\n  \"description\": \"مدير مشروع\",\n  \"permissionIds\": [\n    \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n    \"3fa85f64-5717-4562-b3fc-2c963f66afa7\"\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/roles",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "roles"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "جلب جميع الصلاحيات / Get All Permissions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/permissions?page=1&pageSize=20",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "permissions"],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "إدارة الأدوار والصلاحيات"
+		},
+		{
+			"name": "🔔 Notifications / الإشعارات",
+			"item": [
+				{
+					"name": "جلب إشعاراتي / Get My Notifications",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/notifications?isRead=false&pageSize=50&pageNumber=1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "notifications"],
+							"query": [
+								{
+									"key": "isRead",
+									"value": "false"
+								},
+								{
+									"key": "pageSize",
+									"value": "50"
+								},
+								{
+									"key": "pageNumber",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "عدد الإشعارات غير المقروءة / Unread Count",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/notifications/unread-count",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "notifications", "unread-count"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "جلب إشعار بالمعرف / Get Notification by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/notifications/{{notificationId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "notifications", "{{notificationId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "إنشاء إشعار جديد / Create Notification",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"recipientId\": \"{{userId}}\",\n  \"title\": \"إشعار جديد\",\n  \"message\": \"هذا إشعار تجريبي\",\n  \"type\": \"info\",\n  \"priority\": \"normal\",\n  \"url\": \"/dashboard\",\n  \"data\": \"{\\\"action\\\":\\\"redirect\\\"}\",\n  \"expiresAt\": \"2024-12-31T23:59:59Z\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/notifications",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "notifications"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "تمييز إشعار كمقروء / Mark as Read",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/notifications/{{notificationId}}/mark-as-read",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "notifications", "{{notificationId}}", "mark-as-read"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "حذف جميع الإشعارات / Delete All Notifications",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/notifications",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "notifications"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "حذف إشعار محدد / Delete Specific Notification",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/notifications/{{notificationId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "notifications", "{{notificationId}}"]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "إدارة الإشعارات"
+		},
+		{
+			"name": "📊 Reports / التقارير",
+			"item": [
+				{
+					"name": "تقرير المستخدمين / Users Report",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/reports/users?startDate=2024-01-01&endDate=2024-01-31&format=json",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "reports", "users"],
+							"query": [
+								{
+									"key": "startDate",
+									"value": "2024-01-01"
+								},
+								{
+									"key": "endDate",
+									"value": "2024-01-31"
+								},
+								{
+									"key": "format",
+									"value": "json"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "تقرير الشركات / Companies Report",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/reports/companies?format=json",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "reports", "companies"],
+							"query": [
+								{
+									"key": "format",
+									"value": "json"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "التقارير والإحصائيات"
+		},
+		{
+			"name": "📋 Audit Logs / سجلات التدقيق",
+			"item": [
+				{
+					"name": "جلب سجلات التدقيق / Get Audit Logs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/auditlogs?startDate=2024-01-01&endDate=2024-01-31&action=CREATE&page=1&pageSize=20",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auditlogs"],
+							"query": [
+								{
+									"key": "startDate",
+									"value": "2024-01-01"
+								},
+								{
+									"key": "endDate",
+									"value": "2024-01-31"
+								},
+								{
+									"key": "action",
+									"value": "CREATE"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "سجلات مستخدم محدد / User Specific Logs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/auditlogs/user/{{userId}}?page=1&pageSize=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auditlogs", "user", "{{userId}}"],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "سجلات التدقيق والمراجعة"
+		},
+		{
+			"name": "📈 Performance / مراقبة الأداء",
+			"item": [
+				{
+					"name": "مقاييس الأداء / Performance Metrics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/performance/metrics",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "performance", "metrics"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "فحص صحة النظام / Health Check",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/performance/health",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "performance", "health"]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "مراقبة أداء النظام"
+		},
+		{
+			"name": "🌐 Localization / التوطين",
+			"item": [
+				{
+					"name": "اللغات المدعومة / Supported Languages",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/localization/languages",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "localization", "languages"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ترجمة نص / Translate Text",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"text\": \"Welcome to Karam ERP System\",\n  \"fromLanguage\": \"en\",\n  \"toLanguage\": \"ar\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/localization/translate",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "localization", "translate"]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "خدمات الترجمة والتوطين"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// إعداد تلقائي للرؤوس",
+					"if (!pm.request.headers.has('Content-Type') && pm.request.method !== 'GET') {",
+					"    pm.request.headers.add({",
+					"        key: 'Content-Type',",
+					"        value: 'application/json'",
+					"    });",
+					"}",
+					"",
+					"// إضافة الـ token تلقائياً إذا لم يكن موجوداً",
+					"const token = pm.collectionVariables.get('token');",
+					"if (token && !pm.request.headers.has('Authorization')) {",
+					"    pm.request.headers.add({",
+					"        key: 'Authorization',",
+					"        value: 'Bearer ' + token",
+					"    });",
+					"}"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// فحص شامل للاستجابة",
+					"pm.test('Status code should be successful', function () {",
+					"    pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);",
+					"});",
+					"",
+					"// فحص Content-Type",
+					"if (pm.response.code !== 204) {",
+					"    pm.test('Content-Type should be JSON', function () {",
+					"        pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+					"    });",
+					"}",
+					"",
+					"// فحص وقت الاستجابة",
+					"pm.test('Response time should be less than 5000ms', function () {",
+					"    pm.expect(pm.response.responseTime).to.be.below(5000);",
+					"});",
+					"",
+					"// سجل الأخطاء إذا وجدت",
+					"if (pm.response.code >= 400) {",
+					"    console.log('❌ خطأ في الطلب:', pm.response.status);",
+					"    console.log('📄 تفاصيل الخطأ:', pm.response.text());",
+					"}"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://localhost:7001",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "userId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "companyId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "notificationId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "roleId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "roleId2",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
